@@ -91,7 +91,10 @@ export const handleDownload = async (win: BrowserWindow, payload: DownloadPayloa
         const location = new URL(response.headers.get('location') || '')
         await response.body?.cancel()
         if (
-          location.origin !== 'https://download.topcg.top' ||
+          ![
+            'https://download.topcg.top',
+            'https://cgs-materials-1253114642.cos.ap-guangzhou.myqcloud.com'
+          ].includes(location.origin) ||
           !/^\/materials\/[a-f0-9-]{36}\.[a-z0-9]{1,12}$/.test(location.pathname) ||
           !location.searchParams.has('q-signature')
         )
